@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | STEM Voting</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== PROFESSIONAL ELECTION DASHBOARD STYLES ===== */
+        :root {
+            /* Core Brand Colors */
+            --primary-blue: #4F7C82;
+            --primary-dark: #027687;
+            --secondary-blue: #008480;
+            --accent-purple: #B8E3E9;
+
+            /* Neutrals */
+            --dark-blue: #1e293b;
+            --light-blue: #f8fafc;
+            --gray-light: #f8fafc;
+            --gray-medium: #e9ecef;
+            --gray-dark: #64748b;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+
+            /* Status Colors */
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+            --info-blue: #3b82f6;
+
+            /* Sidebar */
+            --sidebar-bg: #1e293b;
+            --sidebar-link: #cbd5e1;
+            --active-link-bg: #4F7C82;
+
+            /* Effects */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, var(--sidebar-bg), #0f172a);
+            color: var(--white);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-main {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+        }
+
+        .brand-sub {
+            font-size: 0.8rem;
+            color: var(--sidebar-link);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+        .menu-section {
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            color: var(--sidebar-link);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            font-weight: 500;
+            gap: 15px;
+            margin: 0 10px;
+            border-radius: var(--radius);
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            color: var(--white);
+            box-shadow: var(--shadow);
+            border-left-color: var(--secondary-blue);
+        }
+
+        .nav-item .material-icons {
+            font-size: 1.4em;
+            opacity: 0.9;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-footer {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #logout-btn {
+            width: 100%;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        #logout-btn:hover {
+            background: var(--danger-red);
+            color: var(--white);
+            transform: none;
+        }
+
+        /* ===== MOBILE TOGGLE BUTTON ===== */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-toggle .material-icons {
+            font-size: 1.5rem;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Header */
+        .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            font-size: 1.1em;
+            color: var(--gray-dark);
+            font-weight: 400;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ===== PROFILE STYLES ===== */
+        .dashboard-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-subtitle {
+            color: var(--gray-dark);
+            margin-bottom: 30px;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-image-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-blue);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .image-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .image-upload-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark-blue);
+        }
+
+        .profile-role {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-department {
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid var(--gray-medium);
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-danger {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Profile Details */
+        .profile-details {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title-profile {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-medium);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title-profile i {
+            color: var(--primary-blue);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-group {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            color: var(--dark-blue);
+        }
+
+        .detail-value.editable {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edit-btn {
+            background: none;
+            border: none;
+            color: var(--primary-blue);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--gray-medium);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Election Participation */
+        .election-participation {
+            margin-top: 30px;
+        }
+
+        .participation-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid var(--gray-medium);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .participation-item:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+
+        .election-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .election-info {
+            flex: 1;
+        }
+
+        .election-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .election-role {
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .election-date {
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+
+        .election-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .status-completed {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--gray-dark);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-title i {
+            color: var(--primary-blue);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left-color: var(--success-green);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger-red);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            
+            .mobile-toggle {
+                display: flex;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 70px 20px 20px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--gray-medium);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle Button -->
+    <button class="mobile-toggle" id="mobileToggle">
+        <span class="material-icons">menu</span>
+    </button>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="material-icons">check_circle</span>
+        <span id="toast-message">Profile updated successfully!</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="images/stem.jpg" alt="STEM Logo" class="brand-logo">
+                <div class="brand-text">
+                    <div class="brand-main">STEM</div>
+                    <div class="brand-sub">Election System</div>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="section-title">Main Navigation</div>
+                    <a href="dashboard.html" class="nav-item">
+                        <span class="material-icons">space_dashboard</span>
+                        Dashboard
+                    </a>
+                    <a href="vote.html" class="nav-item">
+                        <span class="material-icons">how_to_vote</span>
+                        Voting
+                    </a>
+                    <a href="results.html" class="nav-item">
+                        <span class="material-icons">bar_chart</span>
+                        Results
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-title">Account</div>
+                    <a href="profile.html" class="nav-item active">
+                        <span class="material-icons">person</span>
+                        Profile
+                    </a>
+                </div>
+            </ul>
+
+            <div class="nav-footer">
+                <button id="logout-btn" class="nav-item">
+                    <span class="material-icons">logout</span>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Profile</h1>
+                        <p>Manage your profile information and election participation</p>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">
+                            <div class="loading-spinner hidden" id="avatarSpinner">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p style="margin-top: 20px; color: var(--gray-dark);">Loading profile data...</p>
+            </div>
+
+            <!-- Profile Content (Initially Hidden) -->
+            <div id="profileContent" class="hidden">
+                <div class="profile-container">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-image-container">
+                            <img src="" alt="Profile Image" class="profile-image" id="profileImage">
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        </div>
+                        
+                        <h2 class="profile-name" id="profileName">Loading...</h2>
+                        <p class="profile-role" id="profileRole">Loading...</p>
+                        <p class="profile-department" id="profileDepartment">Loading...</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <div class="stat-value" id="electionsCount">0</div>
+                                <div class="stat-label">Elections</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="votesCount">0</div>
+                                <div class="stat-label">Votes</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="rolesCount">1</div>
+                                <div class="stat-label">Roles</div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <button class="btn btn-primary" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                            <button class="btn btn-outline" id="changePasswordBtn">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Details -->
+                    <div class="profile-details">
+                        <h3 class="section-title-profile">
+                            <i class="fas fa-info-circle"></i> Personal Information
+                        </h3>
+                        
+                        <div class="details-grid">
+                            <div class="detail-group">
+                                <div class="detail-label">First Name</div>
+                                <div class="detail-value editable">
+                                    <span id="firstName">Loading...</span>
+                                    <button class="edit-btn" data-field="firstName">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Last Name</div>
+                                <div class="detail-value editable">
+                                    <span id="lastName">Loading...</span>
+                                    <button class="edit-btn" data-field="lastName">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Email</div>
+                                <div class="detail-value editable">
+                                    <span id="email">Loading...</span>
+                                    <button class="edit-btn" data-field="email">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">STEM ID</div>
+                                <div class="detail-value">
+                                    <span id="stemId">Loading...</span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Department</div>
+                                <div class="detail-value editable">
+                                    <span id="department">Loading...</span>
+                                    <button class="edit-btn" data-field="department">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Member Since</div>
+                                <div class="detail-value">
+                                    <span id="memberSince">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <div class="detail-label">Bio</div>
+                            <div class="detail-value editable">
+                                <span id="bio">Loading...</span>
+                                <button class="edit-btn" data-field="bio">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <h3 class="modal-title">
+                <i class="fas fa-key"></i> Change Password
+            </h3>
+            
+            <div class="detail-group">
+                <div class="detail-label">Current Password</div>
+                <input type="password" class="input-field" id="currentPassword" placeholder="Enter current password">
+            </div>
+            
+            <div class="detail-group">
+                <div class="detail-label">New Password</div>
+                <input type="password" class="input-field" id="newPassword" placeholder="Enter new password">
+            </div>
+            
+            <div class="detail-group">
+                <div class="detail-label">Confirm New Password</div>
+                <input type="password" class="input-field" id="confirmPassword" placeholder="Confirm new password">
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancelPasswordBtn">Cancel</button>
+                <button class="btn btn-primary" id="savePasswordBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // ==================== FIREBASE CONFIGURATION ====================
+        // REPLACE THESE WITH YOUR ACTUAL FIREBASE CONFIG VALUES
+        const firebaseConfig = {
+  apiKey: "AIzaSyDjccACQ4aGNIIE2GhvkM9vR5RW08IbsJ8",
+  authDomain: "e-voting-system-db6c0.firebaseapp.com",
+  projectId: "e-voting-system-db6c0",
+  storageBucket: "e-voting-system-db6c0.firebasestorage.app",
+  messagingSenderId: "710903523364",
+  appId: "1:710903523364:web:af7b22979230075e1d50b1"
+};
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        
+        console.log("Firebase initialized for profile page");
+
+        // ==================== DOM ELEMENTS ====================
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const profileContent = document.getElementById('profileContent');
+        const userAvatar = document.getElementById('userAvatar');
+        const avatarSpinner = document.getElementById('avatarSpinner');
+        const profileImage = document.getElementById('profileImage');
+        const profileName = document.getElementById('profileName');
+        const profileRole = document.getElementById('profileRole');
+        const profileDepartment = document.getElementById('profileDepartment');
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const stemId = document.getElementById('stemId');
+        const department = document.getElementById('department');
+        const memberSince = document.getElementById('memberSince');
+        const bio = document.getElementById('bio');
+        const electionsCount = document.getElementById('electionsCount');
+        const votesCount = document.getElementById('votesCount');
+        const rolesCount = document.getElementById('rolesCount');
+        const electionParticipationList = document.getElementById('electionParticipationList');
+
+        // ==================== UTILITY FUNCTIONS ====================
+        
+        // Safely get user initials
+        function getUserInitials(fullName) {
+            if (!fullName || typeof fullName !== 'string') {
+                return "U";
+            }
+            
+            try {
+                const names = fullName.trim().split(' ');
+                if (names.length === 0) return "U";
+                
+                const firstInitial = names[0] ? names[0].charAt(0).toUpperCase() : "";
+                const lastInitial = names.length > 1 ? names[names.length - 1].charAt(0).toUpperCase() : "";
+                
+                return firstInitial + lastInitial || firstInitial || "U";
+            } catch (error) {
+                console.warn("Error getting initials:", error);
+                return "U";
+            }
+        }
+
+        // Format Firestore timestamp
+        function formatTimestamp(timestamp) {
+            if (!timestamp) return "Not available";
+            
+            try {
+                let date;
+                if (timestamp.toDate) {
+                    date = timestamp.toDate();
+                } else if (timestamp instanceof Date) {
+                    date = timestamp;
+                } else {
+                    date = new Date(timestamp);
+                }
+                
+                if (isNaN(date.getTime())) return "Invalid date";
+                
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch (error) {
+                console.warn("Error formatting timestamp:", error);
+                return "Date error";
+            }
+        }
+
+        // Generate profile image URL from name
+        function generateAvatarUrl(fullName) {
+            const initials = getUserInitials(fullName);
+            return `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=4F7C82&color=fff&size=150`;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================== DATA LOADING FUNCTIONS ====================
+        
+        async function loadUserProfile(user) {
+            try {
+                console.log("Loading profile for user:", user.uid);
+                
+                // Get user document from Firestore
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                
+                if (userDoc.exists) {
+                    const userData = userDoc.data();
+                    console.log("User data loaded:", userData);
+                    updateProfileUI(user, userData);
+                } else {
+                    console.log("No user document found, creating one...");
+                    
+                    // Parse name from email or use default
+                    const emailName = user.email.split('@')[0];
+                    const names = emailName.split('.');
+                    const firstNameFromEmail = names[0] || "User";
+                    const lastNameFromEmail = names.length > 1 ? names[names.length - 1] : "";
+                    
+                    // Create default user data
+                    const defaultUserData = {
+                        firstName: firstNameFromEmail,
+                        lastName: lastNameFromEmail,
+                        email: user.email,
+                        fullName: `${firstNameFromEmail} ${lastNameFromEmail}`.trim(),
+                        stemId: "STEM-" + new Date().getFullYear() + "-" + Math.floor(10000 + Math.random() * 90000),
+                        role: "student",
+                        department: "STEM Department",
+                        bio: "Welcome to the STEM Election System! Update your bio to tell others about yourself.",
+                        memberSince: firebase.firestore.FieldValue.serverTimestamp()
+                    };
+                    
+                    // Save to Firestore
+                    await db.collection('users').doc(user.uid).set(defaultUserData);
+                    console.log("Default user data saved");
+                    
+                    // Load stats
+                    await loadUserStats(user.uid);
+                    
+                    // Update UI with default data
+                    updateProfileUI(user, defaultUserData);
+                }
+                
+                // Hide loading, show content
+                loadingSpinner.classList.add('hidden');
+                profileContent.classList.remove('hidden');
+                
+            } catch (error) {
+                console.error("Error loading user profile:", error);
+                showToast("Error loading profile data", "error");
+                
+                // Still show basic info
+                const fallbackData = {
+                    firstName: user.displayName?.split(' ')[0] || "User",
+                    lastName: user.displayName?.split(' ').slice(1).join(' ') || "",
+                    email: user.email,
+                    fullName: user.displayName || user.email,
+                    stemId: "Not available",
+                    role: "student",
+                    department: "STEM Department",
+                    bio: "Error loading profile data."
+                };
+                
+                updateProfileUI(user, fallbackData);
+                loadingSpinner.classList.add('hidden');
+                profileContent.classList.remove('hidden');
+            }
+        }
+
+        async function loadUserStats(userId) {
+            try {
+                // Load user stats from Firestore
+                // Note: You'll need to create these collections in your Firestore
+                const electionsSnapshot = await db.collection('elections')
+                    .where('participants', 'array-contains', userId)
+                    .get();
+                
+                const votesSnapshot = await db.collection('votes')
+                    .where('voterId', '==', userId)
+                    .get();
+                
+                // Update stats
+                electionsCount.textContent = electionsSnapshot.size;
+                votesCount.textContent = votesSnapshot.size;
+                
+                // Load election participation
+                await loadElectionParticipation(electionsSnapshot);
+                
+            } catch (error) {
+                console.warn("Error loading stats:", error);
+                // Use default values
+                electionsCount.textContent = "0";
+                votesCount.textContent = "0";
+            }
+        }
+
+        async function loadElectionParticipation(electionsSnapshot) {
+            try {
+                electionParticipationList.innerHTML = '';
+                
+                if (electionsSnapshot.empty) {
+                    electionParticipationList.innerHTML = `
+                        <div class="participation-item">
+                            <div class="election-info">
+                                <div class="election-title">No Election Participation</div>
+                                <div class="election-date">You haven't participated in any elections yet.</div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Get today's date for status calculation
+                const today = new Date();
+                
+                electionsSnapshot.forEach(doc => {
+                    const election = doc.data();
+                    const electionDate = election.date?.toDate ? election.date.toDate() : new Date(election.date);
+                    const isCompleted = electionDate < today;
+                    
+                    const participationItem = document.createElement('div');
+                    participationItem.className = 'participation-item';
+                    
+                    participationItem.innerHTML = `
+                        <div class="election-icon">
+                            <i class="fas fa-vote-yea"></i>
+                        </div>
+                        <div class="election-info">
+                            <div class="election-title">${election.title || "Election"}</div>
+                            <div class="election-role">${election.role || "Participant"}</div>
+                            <div class="election-date">${formatTimestamp(election.date)}</div>
+                        </div>
+                        <div class="election-status ${isCompleted ? 'status-completed' : 'status-active'}">
+                            ${isCompleted ? 'Completed' : 'Active'}
+                        </div>
+                    `;
+                    
+                    electionParticipationList.appendChild(participationItem);
+                });
+                
+            } catch (error) {
+                console.error("Error loading election participation:", error);
+                electionParticipationList.innerHTML = `
+                    <div class="participation-item">
+                        <div class="election-info">
+                            <div class="election-title">Error Loading Participation</div>
+                            <div class="election-date">Could not load election data.</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== UI UPDATE FUNCTION ====================
+        
+        function updateProfileUI(user, userData) {
+            try {
+                console.log("Updating UI with user data:", userData);
+                
+                // Extract first and last name from fullName if they don't exist separately
+                let firstNameValue = userData.firstName;
+                let lastNameValue = userData.lastName;
+                let fullNameValue = userData.fullName;
+                
+                if (!firstNameValue && fullNameValue) {
+                    const names = fullNameValue.split(' ');
+                    firstNameValue = names[0] || "";
+                    lastNameValue = names.slice(1).join(' ') || "";
+                } else if (!fullNameValue && firstNameValue) {
+                    fullNameValue = `${firstNameValue} ${lastNameValue || ""}`.trim();
+                }
+                
+                // Update all fields
+                firstName.textContent = firstNameValue || "Not set";
+                lastName.textContent = lastNameValue || "Not set";
+                email.textContent = userData.email || user.email;
+                stemId.textContent = userData.stemId || "Not assigned";
+                department.textContent = userData.department || "STEM Department";
+                memberSince.textContent = formatTimestamp(userData.memberSince || user.metadata?.creationTime);
+                bio.textContent = userData.bio || "No bio provided.";
+                
+                // Update profile card
+                profileName.textContent = fullNameValue || "User";
+                profileRole.textContent = (userData.role || "student").charAt(0).toUpperCase() + (userData.role || "student").slice(1);
+                profileDepartment.textContent = `${userData.department || "STEM"} Department`;
+                
+                // Update avatars
+                updateAvatars(fullNameValue || "User", userData.profileImage);
+                
+                // Update role count
+                rolesCount.textContent = "1"; // Default to 1 role
+                
+            } catch (error) {
+                console.error("Error updating UI:", error);
+                showToast("Error updating profile display", "error");
+            }
+        }
+
+        function updateAvatars(fullName, profileImageUrl) {
+            // Update main profile image
+            if (profileImageUrl) {
+                profileImage.src = profileImageUrl;
+            } else {
+                profileImage.src = generateAvatarUrl(fullName);
+            }
+            
+            // Update header avatar
+            const initials = getUserInitials(fullName);
+            userAvatar.innerHTML = initials;
+            userAvatar.title = fullName;
+        }
+
+        // ==================== EVENT HANDLERS ====================
+        
+        async function saveProfileField(field, value) {
+            try {
+                const user = auth.currentUser;
+                if (!user) return false;
+                
+                await db.collection('users').doc(user.uid).update({
+                    [field]: value,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                return true;
+            } catch (error) {
+                console.error("Error saving profile field:", error);
+                return false;
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile sidebar toggle
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('mobile-open');
+                overlay.classList.toggle('active');
+            }
+            
+            mobileToggle.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            
+            // Close sidebar when clicking on nav items on mobile
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        toggleSidebar();
+                    }
+                });
+            });
+            
+            // Logout functionality
+            document.getElementById('logout-btn').addEventListener('click', async function() {
+                if (confirm('Are you sure you want to log out?')) {
+                    try {
+                        await auth.signOut();
+                        window.location.href = 'login.html';
+                    } catch (error) {
+                        console.error("Logout error:", error);
+                        showToast("Error logging out", "error");
+                    }
+                }
+            });
+            
+            // Edit profile functionality
+            const editProfileBtn = document.getElementById('editProfileBtn');
+            const editButtons = document.querySelectorAll('.edit-btn');
+            
+            let isEditing = false;
+            
+            editProfileBtn.addEventListener('click', function() {
+                isEditing = !isEditing;
+                
+                if (isEditing) {
+                    // Enter edit mode
+                    editProfileBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+                    
+                    // Make fields editable
+                    editButtons.forEach(btn => {
+                        const field = btn.getAttribute('data-field');
+                        const valueElement = document.getElementById(field);
+                        const currentValue = valueElement.textContent;
+                        
+                        if (field === 'bio') {
+                            valueElement.innerHTML = `<textarea class="input-field" style="height: 80px;">${currentValue}</textarea>`;
+                        } else {
+                            valueElement.innerHTML = `<input type="text" class="input-field" value="${currentValue}">`;
+                        }
+                        
+                        btn.innerHTML = '<i class="fas fa-check"></i>';
+                        btn.classList.add('save-mode');
+                    });
+                } else {
+                    // Save changes
+                    editProfileBtn.innerHTML = '<i class="fas fa-edit"></i> Edit Profile';
+                    
+                    // Save all fields
+                    const savePromises = [];
+                    
+                    editButtons.forEach(btn => {
+                        const field = btn.getAttribute('data-field');
+                        const valueElement = document.getElementById(field);
+                        const input = valueElement.querySelector('input, textarea');
+                        const newValue = input.value;
+                        
+                        // Update UI immediately
+                        valueElement.innerHTML = `<span>${newValue}</span>`;
+                        btn.innerHTML = '<i class="fas fa-edit"></i>';
+                        btn.classList.remove('save-mode');
+                        
+                        // Save to Firebase
+                        savePromises.push(saveProfileField(field, newValue));
+                    });
+                    
+                    // Wait for all saves to complete
+                    Promise.all(savePromises).then(results => {
+                        if (results.every(r => r)) {
+                            showToast('Profile updated successfully!');
+                            // Reload profile data
+                            const user = auth.currentUser;
+                            if (user) loadUserProfile(user);
+                        } else {
+                            showToast('Some fields could not be saved', 'error');
+                        }
+                    });
+                }
+            });
+            
+            // Individual field editing
+            editButtons.forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const field = this.getAttribute('data-field');
+                    const valueElement = document.getElementById(field);
+                    
+                    if (this.classList.contains('save-mode')) {
+                        // Save this field
+                        const input = valueElement.querySelector('input, textarea');
+                        const newValue = input.value;
+                        
+                        const saved = await saveProfileField(field, newValue);
+                        if (saved) {
+                            valueElement.innerHTML = `<span>${newValue}</span>`;
+                            this.innerHTML = '<i class="fas fa-edit"></i>';
+                            this.classList.remove('save-mode');
+                            showToast(`${field.replace(/([A-Z])/g, ' $1')} updated successfully!`);
+                        } else {
+                            showToast(`Error saving ${field}`, 'error');
+                        }
+                    } else {
+                        // Enter edit mode for this field
+                        const currentValue = valueElement.textContent;
+                        
+                        if (field === 'bio') {
+                            valueElement.innerHTML = `<textarea class="input-field" style="height: 80px;">${currentValue}</textarea>`;
+                        } else {
+                            valueElement.innerHTML = `<input type="text" class="input-field" value="${currentValue}">`;
+                        }
+                        
+                        this.innerHTML = '<i class="fas fa-check"></i>';
+                        this.classList.add('save-mode');
+                    }
+                });
+            });
+            
+            
+            // Password modal
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            const passwordModal = document.getElementById('passwordModal');
+            const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+            const savePasswordBtn = document.getElementById('savePasswordBtn');
+            
+            changePasswordBtn.addEventListener('click', () => {
+                passwordModal.style.display = 'flex';
+            });
+            
+            cancelPasswordBtn.addEventListener('click', () => {
+                passwordModal.style.display = 'none';
+                // Clear fields
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+            });
+            
+            savePasswordBtn.addEventListener('click', async () => {
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert('Please fill in all password fields.');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match.');
+                    return;
+                }
+                
+                if (newPassword.length < 6) {
+                    alert('New password must be at least 6 characters long.');
+                    return;
+                }
+                
+                try {
+                    // Reauthenticate user
+                    const user = auth.currentUser;
+                    const credential = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
+                    await user.reauthenticateWithCredential(credential);
+                    
+                    // Update password
+                    await user.updatePassword(newPassword);
+                    
+                    passwordModal.style.display = 'none';
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                    
+                    showToast('Password changed successfully!');
+                    
+                } catch (error) {
+                    console.error("Password change error:", error);
+                    alert('Error changing password: ' + error.message);
+                }
+            });
+        });
+
+        // ==================== AUTHENTICATION LISTENER ====================
+        
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                console.log("User authenticated:", user.email);
+                loadUserProfile(user);
+            } else {
+                console.log("No user signed in, redirecting to login");
+                window.location.href = 'login.html';
+            }
+        }, (error) => {
+            console.error("Auth state error:", error);
+            showToast("Authentication error", "error");
+        });
+
+    </script>
+</body>
+</html>

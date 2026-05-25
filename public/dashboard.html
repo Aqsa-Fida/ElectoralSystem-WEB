@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM Elections - Dashboard</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== PROFESSIONAL ELECTION DASHBOARD STYLES ===== */
+        :root {
+            /* Core Brand Colors */
+            --primary-blue: #4F7C82;
+            --primary-dark: #027687;
+            --secondary-blue: #008480;
+            --accent-purple: #B8E3E9;
+
+            /* Neutrals */
+            --dark-blue: #1e293b;
+            --light-blue: #f8fafc;
+            --gray-light: #f8fafc;
+            --gray-medium: #e9ecef;
+            --gray-dark: #64748b;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+
+            /* Status Colors */
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+            --info-blue: #3b82f6;
+
+            /* Sidebar */
+            --sidebar-bg: #1e293b;
+            --sidebar-link: #cbd5e1;
+            --active-link-bg: #4F7C82;
+
+            /* Effects */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, var(--sidebar-bg), #0f172a);
+            color: var(--white);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-main {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+        }
+
+        .brand-sub {
+            font-size: 0.8rem;
+            color: var(--sidebar-link);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+        .menu-section {
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            color: var(--sidebar-link);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            font-weight: 500;
+            gap: 15px;
+            margin: 0 10px;
+            border-radius: var(--radius);
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            color: var(--white);
+            box-shadow: var(--shadow);
+            border-left-color: var(--secondary-blue);
+        }
+
+        .nav-item .material-icons {
+            font-size: 1.4em;
+            opacity: 0.9;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-footer {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #logout-btn {
+            width: 100%;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        #logout-btn:hover {
+            background: var(--danger-red);
+            color: var(--white);
+            transform: none;
+        }
+
+        /* ===== MOBILE TOGGLE BUTTON ===== */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-toggle .material-icons {
+            font-size: 1.5rem;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Header */
+        .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            font-size: 1.1em;
+            color: var(--gray-dark);
+            font-weight: 400;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ===== ENHANCED STATS CARDS ===== */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary-blue);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-blue);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            color: var(--gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .stat-icon-container {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .stat-card-content {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--dark-blue);
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .stat-trend {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .trend {
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .trend.up {
+            color: var(--success-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .trend.down {
+            color: var(--danger-red);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .trend .material-icons {
+            font-size: 1.2em;
+        }
+
+        .trend-value {
+            font-size: 0.8em;
+            color: var(--gray-dark);
+            font-weight: 500;
+        }
+
+        /* Specific card color variations */
+        .stat-card:nth-child(1) .stat-icon-container {
+            background: linear-gradient(135deg, var(--primary-blue), #3b82f6);
+        }
+
+        .stat-card:nth-child(2) .stat-icon-container {
+            background: linear-gradient(135deg, var(--success-green), #34d399);
+        }
+
+        .stat-card:nth-child(3) .stat-icon-container {
+            background: linear-gradient(135deg, var(--warning-orange), #f59e0b);
+        }
+
+        .stat-card:nth-child(4) .stat-icon-container {
+            background: linear-gradient(135deg, var(--info-blue), #60a5fa);
+        }
+
+        /* ===== DASHBOARD LAYOUT ===== */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .main-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* ===== DASHBOARD CARDS ===== */
+        .dashboard-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            transition: var(--transition);
+        }
+
+        .dashboard-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-medium);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .material-icons {
+            color: var(--primary-blue);
+        }
+
+        .view-all {
+            color: var(--primary-blue);
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Ongoing Elections */
+        .election-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .election-item:last-child {
+            border-bottom: none;
+        }
+
+        .election-info h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark-blue);
+        }
+
+        .election-info p {
+            font-size: 0.9em;
+            color: var(--gray-dark);
+        }
+
+        .vote-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .vote-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .vote-btn.disabled {
+            background: var(--gray-dark);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Live Results */
+        .result-item {
+            margin-bottom: 15px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .result-title {
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .result-percentage {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-medium);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-purple));
+            border-radius: 4px;
+        }
+
+        /* Voting Stats */
+        .voting-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .voting-stat {
+            text-align: center;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: 8px;
+        }
+
+        .voting-number {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .voting-label {
+            font-size: 0.85em;
+            color: var(--gray-dark);
+        }
+
+        /* Election Activities */
+        .activity-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .activity-stat {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .activity-stat.ongoing {
+            background: linear-gradient(135deg, var(--success-green), #34d399);
+        }
+
+        .activity-stat.pending {
+            background: linear-gradient(135deg, var(--warning-orange), #f59e0b);
+        }
+
+        .activity-stat.concluded {
+            background: linear-gradient(135deg, var(--gray-dark), #94a3b8);
+        }
+
+        .activity-number {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .activity-label {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+
+        /* Election Positions */
+        .position-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .position-item:last-child {
+            border-bottom: none;
+        }
+
+        .position-info h4 {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+        }
+
+        .position-date {
+            font-size: 0.8em;
+            color: var(--gray-dark);
+        }
+
+        .position-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .status-ongoing {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-orange);
+        }
+
+        .status-concluded {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--gray-dark);
+        }
+
+        /* ===== LOADING STATES ===== */
+        .loading {
+            opacity: 0.7;
+        }
+
+        .loading::after {
+            content: "...";
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0%, 100% { content: "."; }
+            33% { content: ".."; }
+            66% { content: "..."; }
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--danger-red);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            
+            .mobile-toggle {
+                display: flex;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 70px 20px 20px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .voting-stats, .activity-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 70px 15px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle Button -->
+    <button class="mobile-toggle" id="mobileToggle">
+        <span class="material-icons">menu</span>
+    </button>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span class="material-icons" id="notificationIcon">info</span>
+        <span id="notificationMessage"></span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="images/stem.jpg" alt="STEM Logo" class="brand-logo">
+                <div class="brand-text">
+                    <div class="brand-main">STEM</div>
+                    <div class="brand-sub">Election System</div>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="section-title">Main Navigation</div>
+                    <a href="dashboard.html" class="nav-item active">
+                        <span class="material-icons">space_dashboard</span>
+                        Dashboard
+                    </a>
+                    <a href="vote.html" class="nav-item">
+                        <span class="material-icons">how_to_vote</span>
+                        Voting
+                    </a>
+                    <a href="results.html" class="nav-item">
+                        <span class="material-icons">bar_chart</span>
+                        Results
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-title">Account</div>
+                    <a href="profile.html" class="nav-item">
+                        <span class="material-icons">person</span>
+                        Profile
+                    </a>
+                </div>
+            </ul>
+
+            <div class="nav-footer">
+                <button id="logout-btn" class="nav-item">
+                    <span class="material-icons">logout</span>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h1 id="welcomeTitle">Loading...</h1>
+                        <p>Welcome to STEM's Online Voting System</p>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Total Elections</h3>
+                        <div class="stat-icon-container">
+                            <span class="material-icons">how_to_vote</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-number" id="totalElections">0</div>
+                        <div class="stat-trend">
+                            <div class="trend up" id="electionsTrend">
+                                <span class="material-icons">trending_up</span> <span id="electionsChange">0%</span>
+                            </div>
+                            <div class="trend-value">Current period</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Active Elections</h3>
+                        <div class="stat-icon-container">
+                            <span class="material-icons">event_available</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-number" id="activeElections">0</div>
+                        <div class="stat-trend">
+                            <div id="activeElectionsStatus" class="trend up">
+                                <span class="material-icons">check_circle</span> Available
+                            </div>
+                            <div class="trend-value">For voting</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Your Votes</h3>
+                        <div class="stat-icon-container">
+                            <span class="material-icons">person</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-number" id="userVotes">0</div>
+                        <div class="stat-trend">
+                            <div id="votingStatus" class="trend up">
+                                <span class="material-icons">done</span> Participated
+                            </div>
+                            <div class="trend-value">Your participation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <h3>Voter Turnout</h3>
+                        <div class="stat-icon-container">
+                            <span class="material-icons">poll</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-number" id="voterTurnout">0%</div>
+                        <div class="stat-trend">
+                            <div id="turnoutTrend" class="trend up">
+                                <span class="material-icons">trending_up</span> <span id="turnoutChange">0%</span>
+                            </div>
+                            <div class="trend-value">Overall participation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Layout -->
+            <div class="dashboard-layout">
+                <!-- Main Column -->
+                <div class="main-column">
+                    <!-- Ongoing Elections -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="material-icons">event_available</span>
+                                Ongoing Elections
+                            </h3>
+                        </div>
+                        <div id="ongoingElectionsList">
+                            <div class="election-item">
+                                <div class="election-info">
+                                    <h4>Loading elections...</h4>
+                                    <p>Please wait</p>
+                                </div>
+                                <button class="vote-btn disabled">
+                                    <span class="material-icons">hourglass_empty</span>
+                                    Loading...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Elections -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="material-icons">schedule</span>
+                                Upcoming Elections
+                            </h3>
+                        </div>
+                        <div id="upcomingElectionsList">
+                            <div class="election-item">
+                                <div class="election-info">
+                                    <h4>No upcoming elections</h4>
+                                    <p>Check back later</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side Column -->
+                <div class="side-column">
+                    <!-- Your Voting Activity -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="material-icons">history</span>
+                                Your Voting Activity
+                            </h3>
+                        </div>
+                        <div class="voting-stats">
+                            <div class="voting-stat">
+                                <div class="voting-number" id="votesCast">0</div>
+                                <div class="voting-label">Votes Cast</div>
+                            </div>
+                            <div class="voting-stat">
+                                <div class="voting-number" id="pendingVotes">0</div>
+                                <div class="voting-label">Pending</div>
+                            </div>
+                            <div class="voting-stat">
+                                <div class="voting-number" id="availableVotes">0</div>
+                                <div class="voting-label">Available</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Election Summary -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="material-icons">assignment</span>
+                                Election Summary
+                            </h3>
+                        </div>
+                        <div class="activity-stats">
+                            <div class="activity-stat ongoing">
+                                <div class="activity-number" id="summaryOngoing">0</div>
+                                <div class="activity-label">Ongoing</div>
+                            </div>
+                            <div class="activity-stat pending">
+                                <div class="activity-number" id="summaryUpcoming">0</div>
+                                <div class="activity-label">Upcoming</div>
+                            </div>
+                            <div class="activity-stat concluded">
+                                <div class="activity-number" id="summaryConcluded">0</div>
+                                <div class="activity-label">Concluded</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="material-icons">flash_on</span>
+                                Quick Actions
+                            </h3>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-info">
+                                <h4>Cast Your Vote</h4>
+                                <div class="position-date">Active elections</div>
+                            </div>
+                            <button class="vote-btn" onclick="window.location.href='vote.html'">
+                                <span class="material-icons">how_to_vote</span>
+                                Vote Now
+                            </button>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-info">
+                                <h4>View Results</h4>
+                                <div class="position-date">Live updates</div>
+                            </div>
+                            <button class="vote-btn" onclick="window.location.href='results.html'">
+                                <span class="material-icons">bar_chart</span>
+                                See Results
+                            </button>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-info">
+                                <h4>Update Profile</h4>
+                                <div class="position-date">Personal info</div>
+                            </div>
+                            <button class="vote-btn" onclick="window.location.href='profile.html'">
+                                <span class="material-icons">person</span>
+                                Edit Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+    import { auth, db } from "./js/firebase.js";
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+        collection,
+        getDocs,
+        query,
+        where,
+        doc,
+        getDoc,
+        Timestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    /* ===============================
+       DOM REFERENCES
+    =============================== */
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const avatarEl = document.getElementById("userAvatar");
+    const mobileToggle = document.getElementById("mobileToggle");
+    const overlay = document.getElementById("overlay");
+    const sidebar = document.getElementById("sidebar");
+    const notification = document.getElementById("notification");
+    const notificationMessage = document.getElementById("notificationMessage");
+    const notificationIcon = document.getElementById("notificationIcon");
+
+    /* ===============================
+       NOTIFICATION FUNCTION
+    =============================== */
+    function showNotification(message, type = 'info') {
+        notificationMessage.textContent = message;
+        notification.className = `notification ${type}`;
+        
+        if (type === 'success') {
+            notificationIcon.textContent = 'check_circle';
+        } else if (type === 'error') {
+            notificationIcon.textContent = 'error';
+        } else {
+            notificationIcon.textContent = 'info';
+        }
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+    /* ===============================
+       MOBILE MENU TOGGLE
+    =============================== */
+    mobileToggle.addEventListener('click', () => {
+        sidebar.classList.add('mobile-open');
+        overlay.classList.add('active');
+    });
+
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('active');
+    });
+
+    /* ===============================
+       FIREBASE DATA FETCHING - FIXED VERSION
+    =============================== */
+
+    // 1. Fetch user data
+    async function fetchUserData(userId) {
+        try {
+            const userRef = doc(db, "users", userId);
+            const userSnap = await getDoc(userRef);
+            
+            if (userSnap.exists()) {
+                return userSnap.data();
+            }
+            return null;
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+            showNotification("Error loading profile", "error");
+            return null;
+        }
+    }
+
+    // 2. Fetch ALL elections - FIXED
+    async function fetchElections() {
+        try {
+            const electionsRef = collection(db, "elections");
+            const electionsSnap = await getDocs(electionsRef);
+            
+            console.log("Elections found:", electionsSnap.size); // Debug
+            
+            const elections = [];
+            electionsSnap.forEach(doc => {
+                const data = doc.data();
+                console.log("Election data:", data); // Debug
+                
+                // Handle Firestore Timestamps properly
+                let startDate, endDate;
+                
+                if (data.startDate && data.startDate.toDate) {
+                    startDate = data.startDate.toDate();
+                } else if (data.startDate) {
+                    startDate = new Date(data.startDate);
+                } else {
+                    startDate = new Date(); // Default to now
+                }
+                
+                if (data.endDate && data.endDate.toDate) {
+                    endDate = data.endDate.toDate();
+                } else if (data.endDate) {
+                    endDate = new Date(data.endDate);
+                } else {
+                    endDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // Default to 7 days from now
+                }
+                
+                elections.push({
+                    id: doc.id,
+                    title: data.title || "Untitled Election",
+                    category: data.category || "General",
+                    startDate: startDate,
+                    endDate: endDate,
+                    status: data.status || "active",
+                    description: data.description || ""
+                });
+            });
+            
+            return elections;
+        } catch (error) {
+            console.error("Error fetching elections:", error);
+            showNotification("No elections found", "warning");
+            return [];
+        }
+    }
+
+    // 3. Fetch user's votes
+    async function fetchUserVotes(userId) {
+        try {
+            const votesRef = collection(db, "votes");
+            const userVotesQuery = query(votesRef, where("userId", "==", userId));
+            const votesSnap = await getDocs(userVotesQuery);
+            
+            console.log("User votes found:", votesSnap.size); // Debug
+            return votesSnap.size;
+        } catch (error) {
+            console.error("Error fetching user votes:", error);
+            return 0;
+        }
+    }
+
+    // 4. Fetch ALL votes
+    async function fetchAllVotes() {
+        try {
+            const votesRef = collection(db, "votes");
+            const votesSnap = await getDocs(votesRef);
+            console.log("Total votes in system:", votesSnap.size); // Debug
+            return votesSnap.size;
+        } catch (error) {
+            console.error("Error fetching all votes:", error);
+            return 0;
+        }
+    }
+
+    // 5. Fetch ALL users
+    async function fetchAllUsers() {
+        try {
+            const usersRef = collection(db, "users");
+            const usersSnap = await getDocs(usersRef);
+            console.log("Total users:", usersSnap.size); // Debug
+            return usersSnap.size;
+        } catch (error) {
+            console.error("Error fetching users:", error);
+            return 0;
+        }
+    }
+
+    /* ===============================
+       DASHBOARD UPDATE FUNCTIONS - FIXED
+    =============================== */
+
+    // Update user info
+    function updateUserInfo(userData) {
+        if (userData) {
+            const name = userData.fullName || userData.email || "User";
+            welcomeTitle.textContent = `Hello, ${name}!`;
+            
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            avatarEl.textContent = initials;
+        }
+    }
+
+    // Update election stats - FIXED date comparison
+    function updateElectionStats(elections) {
+        const now = new Date();
+        console.log("Current time:", now); // Debug
+        
+        const activeElections = elections.filter(election => {
+            const start = new Date(election.startDate);
+            const end = new Date(election.endDate);
+            
+            console.log(`Election: ${election.title}`);
+            console.log(`Start: ${start}, End: ${end}`);
+            console.log(`Active? ${start <= now && end >= now}`);
+            
+            return start <= now && end >= now;
+        });
+        
+        const upcomingElections = elections.filter(election => {
+            const start = new Date(election.startDate);
+            return start > now;
+        });
+        
+        const concludedElections = elections.filter(election => {
+            const end = new Date(election.endDate);
+            return end < now;
+        });
+        
+        console.log("Active:", activeElections.length, "Upcoming:", upcomingElections.length, "Concluded:", concludedElections.length);
+        
+        // Update stats cards
+        document.getElementById('totalElections').textContent = elections.length;
+        document.getElementById('activeElections').textContent = activeElections.length;
+        document.getElementById('summaryOngoing').textContent = activeElections.length;
+        document.getElementById('summaryUpcoming').textContent = upcomingElections.length;
+        document.getElementById('summaryConcluded').textContent = concludedElections.length;
+        
+        // Update active elections status
+        const activeStatus = document.getElementById('activeElectionsStatus');
+        if (activeElections.length > 0) {
+            activeStatus.className = 'trend up';
+            activeStatus.innerHTML = '<span class="material-icons">check_circle</span> Available';
+        } else {
+            activeStatus.className = 'trend down';
+            activeStatus.innerHTML = '<span class="material-icons">schedule</span> None active';
+        }
+        
+        return { activeElections, upcomingElections, concludedElections };
+    }
+
+    // Update voting stats - FIXED
+    async function updateVotingStats(userId, totalUsers) {
+        const userVotes = await fetchUserVotes(userId);
+        const totalVotes = await fetchAllVotes();
+        
+        console.log("User votes:", userVotes, "Total votes:", totalVotes, "Total users:", totalUsers);
+        
+        // Calculate voter turnout
+        const voterTurnout = totalUsers > 0 ? Math.round((totalVotes / totalUsers) * 100) : 0;
+        
+        // Update stats
+        document.getElementById('userVotes').textContent = userVotes;
+        document.getElementById('votesCast').textContent = userVotes;
+        document.getElementById('voterTurnout').textContent = `${voterTurnout}%`;
+        
+        // Update voting status
+        const votingStatus = document.getElementById('votingStatus');
+        if (userVotes > 0) {
+            votingStatus.className = 'trend up';
+            votingStatus.innerHTML = '<span class="material-icons">done</span> Participated';
+        } else {
+            votingStatus.className = 'trend down';
+            votingStatus.innerHTML = '<span class="material-icons">warning</span> Not voted yet';
+        }
+        
+        // Calculate available votes (positions from vote.html)
+        const positions = ['president', 'vice-president', 'secretary', 'treasurer'];
+        const availableVotes = positions.length - userVotes;
+        
+        document.getElementById('availableVotes').textContent = availableVotes > 0 ? availableVotes : 0;
+        document.getElementById('pendingVotes').textContent = availableVotes > 0 ? availableVotes : 0;
+    }
+
+    // Helper: Format date
+    function formatDate(date) {
+        return date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
+
+    // Helper: Get time remaining
+    function getTimeRemaining(endDate) {
+        const now = new Date();
+        const end = new Date(endDate);
+        const diff = end - now;
+        
+        if (diff <= 0) return 'Ended';
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        
+        if (days > 0) return `${days} day${days !== 1 ? 's' : ''} remaining`;
+        if (hours > 0) return `${hours} hour${hours !== 1 ? 's' : ''} remaining`;
+        return 'Less than an hour remaining';
+    }
+
+    // Update election lists
+    function updateElectionLists(activeElections, upcomingElections) {
+        const ongoingList = document.getElementById('ongoingElectionsList');
+        const upcomingList = document.getElementById('upcomingElectionsList');
+        
+        // Clear loading state
+        ongoingList.innerHTML = '';
+        upcomingList.innerHTML = '';
+        
+        // Update ongoing elections
+        if (activeElections.length > 0) {
+            activeElections.forEach(election => {
+                const electionItem = document.createElement('div');
+                electionItem.className = 'election-item';
+                electionItem.innerHTML = `
+                    <div class="election-info">
+                        <h4>${election.title}</h4>
+                        <p>${getTimeRemaining(election.endDate)} • ${election.category || 'General Election'}</p>
+                    </div>
+                    <button class="vote-btn" onclick="window.location.href='vote.html'">
+                        <span class="material-icons">how_to_vote</span>
+                        Vote Now
+                    </button>
+                `;
+                ongoingList.appendChild(electionItem);
+            });
+        } else {
+            ongoingList.innerHTML = `
+                <div class="election-item">
+                    <div class="election-info">
+                        <h4>No active elections</h4>
+                        <p>Check back later for upcoming elections</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Update upcoming elections
+        if (upcomingElections.length > 0) {
+            upcomingElections.slice(0, 3).forEach(election => {
+                const electionItem = document.createElement('div');
+                electionItem.className = 'election-item';
+                electionItem.innerHTML = `
+                    <div class="election-info">
+                        <h4>${election.title}</h4>
+                        <p>Starts ${formatDate(election.startDate)} • ${election.category || 'General Election'}</p>
+                    </div>
+                    <button class="vote-btn disabled">
+                        <span class="material-icons">schedule</span>
+                        Coming Soon
+                    </button>
+                `;
+                upcomingList.appendChild(electionItem);
+            });
+        } else {
+            upcomingList.innerHTML = `
+                <div class="election-item">
+                    <div class="election-info">
+                        <h4>No upcoming elections</h4>
+                        <p>Check back later for scheduled elections</p>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    /* ===============================
+       MAIN INITIALIZATION - FIXED
+    =============================== */
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        console.log("User authenticated:", user.uid);
+        
+        try {
+            // Fetch user data first
+            const userData = await fetchUserData(user.uid);
+            updateUserInfo(userData);
+            
+            // Fetch other data
+            const [elections, totalUsers] = await Promise.all([
+                fetchElections(),
+                fetchAllUsers()
+            ]);
+            
+            console.log("Elections loaded:", elections.length);
+            console.log("Total users:", totalUsers);
+            
+            const { activeElections, upcomingElections } = updateElectionStats(elections);
+            await updateVotingStats(user.uid, totalUsers);
+            updateElectionLists(activeElections, upcomingElections);
+            
+            showNotification('Dashboard updated successfully', 'success');
+        } catch (error) {
+            console.error("Error loading dashboard data:", error);
+            showNotification('Error loading dashboard data', 'error');
+        }
+    });
+
+    // Logout functionality
+    document.getElementById('logout-btn').addEventListener('click', async function() {
+         if (confirm('Are you sure you want to log out?')) {
+            try {
+                await auth.signOut();
+                window.location.href = 'login.html';
+            }
+            catch (error) {
+                console.error("Logout error:", error);
+                showToast("Error logging out", "error");
+                }
+         }
+        });
+    
+</script>
+</body>
+</html>
